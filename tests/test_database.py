@@ -1,18 +1,11 @@
 import pytest
 from praktikum.database import Database
 from unittest.mock import Mock
+from data import Data
 
 class TestDatabase:
 
-    BUN = [('black bun', 100, 0), ('white bun', 200, 1), ('red bun', 300, 2)]
-    INGREDIENT = [('SAUCE', 'hot sauce', 100, 0), 
-                  ('SAUCE', 'sour cream', 200, 1), 
-                  ('SAUCE', 'chili sauce', 300, 2),
-                  ('FILLING', 'cutlet', 100, 3), 
-                  ('FILLING', 'dinosaur', 200, 4), 
-                  ('FILLING', 'sausage', 300, 5)]
-
-    @pytest.mark.parametrize('name, price, ind', BUN)
+    @pytest.mark.parametrize('name, price, ind', Data.DATABASE_BUN)
     def test_available_buns(self, name, price, ind):
         database = Database()
         mock_bun = Mock()
@@ -21,7 +14,7 @@ class TestDatabase:
         assert database.available_buns()[ind].get_name() == name
         assert database.available_buns()[ind].get_price() == price
 
-    @pytest.mark.parametrize('type, name, price, ind', INGREDIENT)
+    @pytest.mark.parametrize('type, name, price, ind', Data.DATABASE_INGREDIENT)
     def test_available_ingredients(self, type, name, price, ind):
         database = Database()
         mock_ingredient = Mock()
